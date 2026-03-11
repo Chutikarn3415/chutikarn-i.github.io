@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chutikarn Intrayos — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F7F5F0;
+    --surface: #EDEAE2;
+    --ink: #1A1814;
+    --muted: #8A8680;
+    --accent: #2B4D3F;
+    --accent-light: #4A7C68;
+    --rule: #D4D0C8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 2.5rem;
+    background: rgba(247,245,240,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .nav-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.01em;
+  }
+
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 2.5rem 4rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .hero-inner { max-width: 720px; }
+
+  .hero-eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 2rem; height: 1px;
+    background: var(--accent);
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent-light);
+  }
+
+  .hero-bio {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.75rem 1.75rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--accent-light); }
+
+  .btn-outline {
+    border: 1px solid var(--rule);
+    color: var(--ink);
+  }
+  .btn-outline:hover { border-color: var(--ink); }
+
+  /* SECTIONS */
+  section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 5rem 2.5rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 3rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-text h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.2rem;
+    line-height: 1.2;
+    margin-bottom: 1.25rem;
+  }
+
+  .about-text p {
+    color: var(--muted);
+    margin-bottom: 1rem;
+    line-height: 1.8;
+  }
+
+  .skills-block { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .skill-category { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
+
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+  .tag {
+    display: inline-block;
+    padding: 0.3rem 0.75rem;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    font-size: 0.8rem;
+    border-radius: 2px;
+    color: var(--ink);
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 2rem;
+    display: flex; flex-direction: column; gap: 1rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    color: inherit;
+  }
+  .project-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.06);
+  }
+
+  .project-badge {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    width: fit-content;
+  }
+
+  .badge-green { background: #D4EDE4; color: var(--accent); }
+  .badge-blue { background: #D4E4ED; color: #2B3D4D; }
+  .badge-amber { background: #EDE8D4; color: #4D3D2B; }
+  .badge-purple { background: #E4D4ED; color: #3D2B4D; }
+
+  .project-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    line-height: 1.2;
+  }
+
+  .project-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+    flex: 1;
+  }
+
+  .project-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .project-link-indicator {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex; align-items: center; gap: 0.3rem;
+  }
+
+  /* EXPERIENCE */
+  .exp-list { display: flex; flex-direction: column; gap: 0; }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 2rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .exp-meta { color: var(--muted); font-size: 0.85rem; }
+  .exp-meta .company { font-weight: 500; color: var(--ink); margin-bottom: 0.25rem; }
+  .exp-meta .period { font-size: 0.78rem; letter-spacing: 0.05em; }
+
+  .exp-content h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .exp-content p { color: var(--muted); font-size: 0.9rem; line-height: 1.7; }
+
+  /* CONTACT */
+  .contact-inner {
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    gap: 1.5rem;
+  }
+
+  .contact-inner h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    max-width: 600px;
+    line-height: 1.15;
+  }
+
+  .contact-inner p { color: var(--muted); max-width: 420px; }
+
+  .contact-links {
+    display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+    margin-top: 0.5rem;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+    border-top: 1px solid var(--rule);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow { animation: fadeUp 0.6s ease both; }
+  .hero h1 { animation: fadeUp 0.6s 0.1s ease both; }
+  .hero-bio { animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-cta { animation: fadeUp 0.6s 0.3s ease both; }
+
+  /* RESPONSIVE */
+  @media (max-width: 700px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { display: none; }
+    .hero { padding: 6rem 1.25rem 3rem; }
+    section { padding: 3rem 1.25rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-name">Chutikarn Intrayos</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Computer Engineering · KKU · Class of 2027</div>
+    <h1>Product, Strategy<br>&amp; <em>Technology</em></h1>
+    <p class="hero-bio">
+      Engineering student with a track record in product management, business development, and full-stack development. I build things that work — from award-winning software to education platforms.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Work</a>
+      <a href="mailto:chutikarn.i@kkumail.com" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <h2>Builder. Analyst.<br>Problem Solver.</h2>
+      <p>I'm a Computer Engineering student at Khon Kaen University with a passion for the intersection of technology and business. From winning national hackathons to pitching at startup competitions, I thrive in cross-functional environments.</p>
+      <p>My background spans embedded systems research, full-stack web development, EdTech, and business analysis — giving me a rare ability to translate between technical and strategic teams.</p>
+    </div>
+    <div class="skills-block">
+      <div>
+        <div class="skill-category">Technical</div>
+        <div class="skill-tags">
+          <span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">React.js</span>
+          <span class="tag">Vue.js</span><span class="tag">Node.js</span><span class="tag">Laravel</span>
+          <span class="tag">Django</span><span class="tag">MySQL</span><span class="tag">Arduino</span><span class="tag">MATLAB</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-category">Business & Product</div>
+        <div class="skill-tags">
+          <span class="tag">Product Management</span><span class="tag">Business Analysis</span>
+          <span class="tag">User Research</span><span class="tag">Figma</span><span class="tag">Pitching</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-category">Languages</div>
+        <div class="skill-tags">
+          <span class="tag">Thai — Native</span><span class="tag">English — Fluent</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Selected Work</div>
+  <div class="projects-grid">
+
+    <a href="https://class-comment-acc-v5.vercel.app" target="_blank" class="project-card">
+      <span class="project-badge badge-green">Live Project</span>
+      <div class="project-title">Classroom Grading WebApp</div>
+      <p class="project-desc">Replaced Excel-based grading at WeeBit Tutoring School with a custom web application featuring progress dashboards, data visualization, and student tracking.</p>
+      <div class="project-footer">
+        <span>WeeBit Tutoring School · 2025</span>
+        <span class="project-link-indicator">View ↗</span>
+      </div>
+    </a>
+
+    <a href="https://drive.google.com/file/d/1rrWxss5gBkzZkpblNxf3oaLNiA1Fmf7Z/view?usp=sharing" target="_blank" class="project-card">
+      <span class="project-badge badge-amber">🏆 National Winner</span>
+      <div class="project-title">SmartMed Procurement</div>
+      <p class="project-desc">Award-winning pharmaceutical demand forecasting system built at PSAT Hackathon 2024. API-driven software module that optimizes medical inventory management to reduce shortages.</p>
+      <div class="project-footer">
+        <span>PSAT Hackathon · 1st Place · Mar 2025</span>
+        <span class="project-link-indicator">View ↗</span>
+      </div>
+    </a>
+
+    <div class="project-card" style="cursor:default;">
+      <span class="project-badge badge-blue">Senior Project</span>
+      <div class="project-title">Metal Detector 2D Coils</div>
+      <p class="project-desc">Designed and implemented a two-dimensional coil-based metal detector with frequency analysis, electromagnetic simulation, and real-time signal processing for accurate localization.</p>
+      <div class="project-footer">
+        <span>KKU · Jul 2024 – Mar 2025</span>
+      </div>
+    </div>
+
+    <div class="project-card" style="cursor:default;">
+      <span class="project-badge badge-purple">Competition</span>
+      <div class="project-title">Chiwa Mai</div>
+      <p class="project-desc">Travel & wellness platform pitched at Learn Lab Power national competition. Designed B2B/B2C user personas, journey flows, and booking experience to enhance customer outcomes.</p>
+      <div class="project-footer">
+        <span>Learn Lab Power · National · Dec 2025</span>
+      </div>
+    </div>
+
+    <div class="project-card" style="cursor:default;">
+      <span class="project-badge badge-green">Research</span>
+      <div class="project-title">SuksaSala Smart Health Booth</div>
+      <p class="project-desc">Field-tested a smart health screening kiosk — collected sensor data, demonstrated the system to the public during exhibitions, and reported technical findings to the project supervisor.</p>
+      <div class="project-footer">
+        <span>Research Assistant · Aug 2021 – Sep 2022</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Experience</div>
+  <div class="exp-list">
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="company">WeeBit Tutoring School</div>
+        <div class="period">Mar 2025 – Present</div>
+      </div>
+      <div class="exp-content">
+        <h3>Teacher Assistant & Thai Language Tutor</h3>
+        <p>Assisted instructors, developed a custom WebApp replacing Excel-based grading, and delivered bilingual instruction in Thai and English.</p>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="company">DeeForKids & Freelance</div>
+        <div class="period">Apr 2024 – Present</div>
+      </div>
+      <div class="exp-content">
+        <h3>Private Tutor (Primary – University Level)</h3>
+        <p>Taught English, Math, and Science to Grades 1–9. Delivered IELTS/TOEIC preparation and academic English for university students.</p>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="company">Din Daeng Racing Team (FSAE)</div>
+        <div class="period">Mar 2025 – Present</div>
+      </div>
+      <div class="exp-content">
+        <h3>Active Member, Technology Division</h3>
+        <p>Developed vehicle electronic and telemetry systems for Formula Student competition, contributing to performance monitoring and hardware-software integration.</p>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <div class="company">SuksaSala Project</div>
+        <div class="period">Aug 2021 – Sep 2022</div>
+      </div>
+      <div class="exp-content">
+        <h3>Research Assistant</h3>
+        <p>Collected user test data, monitored sensor performance during on-site trials, and demonstrated system functionality during public exhibitions.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-label" style="align-self:stretch;">Contact</div>
+    <h2>Let's build something together.</h2>
+    <p>Open to internship opportunities in product management, business analysis, and business development.</p>
+    <div class="contact-links">
+      <a href="mailto:chutikarn.i@kkumail.com" class="btn btn-primary">chutikarn.i@kkumail.com</a>
+      <a href="tel:0986563415" class="btn btn-outline">098-656-3415</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2025 Chutikarn Intrayos · Khon Kaen, Thailand
+</footer>
+
+</body>
+</html>
